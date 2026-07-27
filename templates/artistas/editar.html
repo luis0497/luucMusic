@@ -1,0 +1,141 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Editar artista | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+    <h1>Editar artista</h1>
+
+    <p>
+        Modifica la información del artista.
+    </p>
+</div>
+
+<div class="content-card form-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label
+                for="nombre"
+                class="form-label"
+            >
+                Nombre
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                maxlength="100"
+                value="{{ request.form.get(
+                    'nombre',
+                    artista.nombre
+                ) }}"
+                required
+            >
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-12 col-md-6 mb-3">
+
+                <label
+                    for="pais"
+                    class="form-label"
+                >
+                    País
+                </label>
+
+                <input
+                    type="text"
+                    id="pais"
+                    name="pais"
+                    class="form-control"
+                    maxlength="60"
+                    value="{{ request.form.get(
+                        'pais',
+                        artista.pais or ''
+                    ) }}"
+                >
+
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+
+                <label
+                    for="genero_principal"
+                    class="form-label"
+                >
+                    Género principal
+                </label>
+
+                <input
+                    type="text"
+                    id="genero_principal"
+                    name="genero_principal"
+                    class="form-control"
+                    maxlength="60"
+                    value="{{ request.form.get(
+                        'genero_principal',
+                        artista.genero_principal or ''
+                    ) }}"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label
+                for="fecha_nacimiento"
+                class="form-label"
+            >
+                Fecha de nacimiento o formación
+            </label>
+
+            <input
+                type="date"
+                id="fecha_nacimiento"
+                name="fecha_nacimiento"
+                class="form-control"
+                value="{{ request.form.get(
+                    'fecha_nacimiento',
+                    artista.fecha_nacimiento.strftime('%Y-%m-%d')
+                    if artista.fecha_nacimiento else ''
+                ) }}"
+            >
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('artistas.index') }}"
+                class="btn btn-outline-secondary"
+            >
+                Cancelar
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-luuc"
+            >
+                <i class="bi bi-floppy"></i>
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

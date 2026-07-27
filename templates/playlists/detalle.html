@@ -1,0 +1,238 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    {{ playlist.nombre }} | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header page-header-actions">
+
+    <div>
+
+        <h1>{{ playlist.nombre }}</h1>
+
+        <p>
+            {{ playlist.descripcion or
+               "Sin descripción" }}
+        </p>
+
+    </div>
+
+    <a
+        href="{{ url_for('playlists.index') }}"
+        class="btn btn-outline-secondary"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Regresar
+    </a>
+
+</div>
+
+<div class="content-card mb-4">
+
+    <div class="card-header-custom">
+
+        <h2>Agregar canción</h2>
+
+        <p>
+            Selecciona una canción del catálogo.
+        </p>
+
+    </div>
+
+    <div class="p-4">
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'playlists.agregar_cancion',
+                playlist_id=playlist.id
+            ) }}"
+            class="row g-2 align-items-end"
+        >
+
+            <div class="col-12 col-lg-9">
+
+                <label
+                    for="cancion_id"
+                    class="form-label"
+                >
+                    Canción
+                </label>
+
+                <select
+                    id="cancion_id"
+                    name="cancion_id"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="">
+                        Selecciona una canción
+                    </option>
+
+                    {% for cancion in canciones_disponibles %}
+
+                        {% if cancion.id not in ids_agregados %}
+
+                            <option value="{{ cancion.id }}">
+
+                                {{ cancion.titulo }}
+                                — {{ cancion.album.artista.nombre }}
+                                — {{ cancion.album.titulo }}
+
+                            </option>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-lg-3">
+
+                <button
+                    type="submit"
+                    class="btn btn-luuc w-100"
+                >
+                    <i class="bi bi-plus-lg"></i>
+                    Agregar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <div class="card-header-custom">
+
+        <h2>Canciones de la playlist</h2>
+
+        <p>
+            Total: {{ playlist.canciones | length }}
+        </p>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Canción</th>
+                    <th>Artista</th>
+                    <th>Álbum</th>
+                    <th>Género</th>
+                    <th>Duración</th>
+                    <th class="text-end">
+                        Acción
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cancion in playlist.canciones %}
+
+                    <tr>
+
+                        <td>{{ cancion.id }}</td>
+
+                        <td>
+                            <strong>
+                                {{ cancion.titulo }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ cancion.album.artista.nombre }}
+                        </td>
+
+                        <td>
+                            {{ cancion.album.titulo }}
+                        </td>
+
+                        <td>
+                            {{ cancion.genero.nombre }}
+                        </td>
+
+                        <td>
+
+                            {% if cancion.duracion %}
+
+                                {{ cancion.duracion.strftime(
+                                    '%H:%M:%S'
+                                ) }}
+
+                            {% else %}
+
+                                Sin duración
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="text-end">
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'playlists.quitar_cancion',
+                                    playlist_id=playlist.id,
+                                    cancion_id=cancion.id
+                                ) }}"
+                                onsubmit="return confirm(
+                                    '¿Deseas quitar esta canción?'
+                                );"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-sm btn-outline-danger"
+                                >
+                                    <i class="bi bi-x-lg"></i>
+                                    Quitar
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center py-5"
+                        >
+                            Esta playlist todavía no tiene canciones.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

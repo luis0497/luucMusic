@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Iniciar sesión | LUUCMusic
+{% endblock %}
+
+{% block contenido_publico %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <div class="login-logo">
+                <i class="bi bi-music-note-beamed"></i>
+            </div>
+
+            <h1>LUUCMusic</h1>
+
+            <p>
+                Administración de streaming musical
+            </p>
+        </div>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+            {% if mensajes %}
+
+                {% for categoria, mensaje in mensajes %}
+
+                    <div
+                        class="alert alert-{{ categoria }}"
+                        role="alert"
+                    >
+                        {{ mensaje }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label
+                    for="usuario"
+                    class="form-label"
+                >
+                    Usuario
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        class="form-control"
+                        placeholder="Ingresa tu usuario"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label
+                    for="password"
+                    class="form-label"
+                >
+                    Contraseña
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-luuc w-100"
+            >
+                Iniciar sesión
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

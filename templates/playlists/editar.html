@@ -1,0 +1,120 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Editar playlist | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+
+    <h1>Editar playlist</h1>
+
+    <p>
+        Modifica la información de la colección.
+    </p>
+
+</div>
+
+<div class="content-card form-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label
+                for="nombre"
+                class="form-label"
+            >
+                Nombre
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                maxlength="100"
+                value="{{ request.form.get(
+                    'nombre',
+                    playlist.nombre
+                ) }}"
+                required
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label
+                for="descripcion"
+                class="form-label"
+            >
+                Descripción
+            </label>
+
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                class="form-control"
+                rows="4"
+            >{{ request.form.get(
+                'descripcion',
+                playlist.descripcion or ''
+            ) }}</textarea>
+
+        </div>
+
+        <div class="mb-4">
+
+            <div class="form-check form-switch">
+
+                <input
+                    type="checkbox"
+                    id="publica"
+                    name="publica"
+                    class="form-check-input"
+                    {% if request.method == 'POST' %}
+                        {% if request.form.get('publica') %}
+                            checked
+                        {% endif %}
+                    {% elif playlist.publica %}
+                        checked
+                    {% endif %}
+                >
+
+                <label
+                    for="publica"
+                    class="form-check-label"
+                >
+                    Playlist pública
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('playlists.index') }}"
+                class="btn btn-outline-secondary"
+            >
+                Cancelar
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-luuc"
+            >
+                <i class="bi bi-floppy"></i>
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

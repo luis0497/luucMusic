@@ -1,0 +1,208 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Dashboard | luucMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Panel De Control</h1>
+
+        <p>
+            Resumen general de la plataforma.
+        </p>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <span>Usuarios</span>
+                <strong>{{ estadisticas.usuarios }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-person-badge"></i>
+            </div>
+
+            <div>
+                <span>Artistas</span>
+                <strong>{{ estadisticas.artistas }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-disc"></i>
+            </div>
+
+            <div>
+                <span>Álbumes</span>
+                <strong>{{ estadisticas.albumes }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-music-note-list"></i>
+            </div>
+
+            <div>
+                <span>Canciones</span>
+                <strong>{{ estadisticas.canciones }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-tags"></i>
+            </div>
+
+            <div>
+                <span>Géneros</span>
+                <strong>{{ estadisticas.generos }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-4">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-collection-play"></i>
+            </div>
+
+            <div>
+                <span>Playlists</span>
+                <strong>{{ estadisticas.playlists }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="content-card mt-4">
+
+    <div class="card-header-custom">
+
+        <div>
+            <h2>Canciones recientes</h2>
+
+            <p>
+                Últimas canciones registradas en la plataforma.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Canción</th>
+                    <th>Álbum</th>
+                    <th>Género</th>
+                    <th>Reproducciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cancion in canciones_recientes %}
+
+                    <tr>
+
+                        <td>{{ cancion.id }}</td>
+
+                        <td>
+                            <strong>
+                                {{ cancion.titulo }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ cancion.album.titulo }}
+                        </td>
+
+                        <td>
+                            {{ cancion.genero.nombre }}
+                        </td>
+
+                        <td>
+                            {{ cancion.reproducciones }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center py-4"
+                        >
+                            No hay canciones registradas.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

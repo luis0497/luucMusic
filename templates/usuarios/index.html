@@ -1,0 +1,260 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Usuarios | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header page-header-actions">
+
+    <div>
+        <h1>Usuarios</h1>
+
+        <p>
+            Administra el acceso a LUUCMusic.
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('usuarios.nuevo') }}"
+        class="btn btn-luuc"
+    >
+        <i class="bi bi-person-plus"></i>
+        Nuevo usuario
+    </a>
+
+</div>
+
+<div class="content-card">
+
+    <div class="card-header-custom">
+
+        <form method="GET" class="row g-2">
+
+            <div class="col-12 col-md-8 col-lg-5">
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="buscar"
+                        class="form-control"
+                        placeholder="Buscar nombre, usuario o correo"
+                        value="{{ busqueda }}"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="col-auto">
+
+                <button
+                    type="submit"
+                    class="btn btn-dark"
+                >
+                    Buscar
+                </button>
+
+            </div>
+
+            {% if busqueda %}
+
+                <div class="col-auto">
+
+                    <a
+                        href="{{ url_for('usuarios.index') }}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Limpiar
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                    <th>Playlists</th>
+                    <th>Creación</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for usuario in usuarios %}
+
+                    <tr>
+
+                        <td>{{ usuario.id }}</td>
+
+                        <td>
+                            <strong>
+                                {{ usuario.nombre }}
+                            </strong>
+
+                            {% if usuario.id == session.get('usuario_id') %}
+                                <span class="badge text-bg-info">
+                                    Tú
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ usuario.usuario }}
+                        </td>
+
+                        <td>
+                            {{ usuario.correo }}
+                        </td>
+
+                        <td>
+
+                            {% if usuario.activo %}
+
+                                <span class="badge text-bg-success">
+                                    Activo
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge text-bg-danger">
+                                    Inactivo
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge text-bg-dark">
+                                {{ usuario.playlists | length }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if usuario.fecha_creacion %}
+
+                                {{ usuario.fecha_creacion.strftime(
+                                    '%d/%m/%Y'
+                                ) }}
+
+                            {% else %}
+
+                                Sin fecha
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="text-end">
+
+                            <a
+                                href="{{ url_for(
+                                    'usuarios.editar',
+                                    usuario_id=usuario.id
+                                ) }}"
+                                class="btn btn-sm btn-outline-primary"
+                            >
+                                <i class="bi bi-pencil"></i>
+                                Editar
+                            </a>
+
+                            {% if usuario.id != session.get('usuario_id') %}
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'usuarios.cambiar_estado',
+                                        usuario_id=usuario.id
+                                    ) }}"
+                                    class="d-inline"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-warning"
+                                    >
+                                        {% if usuario.activo %}
+                                            Desactivar
+                                        {% else %}
+                                            Activar
+                                        {% endif %}
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'usuarios.eliminar',
+                                        usuario_id=usuario.id
+                                    ) }}"
+                                    class="d-inline"
+                                    onsubmit="return confirm(
+                                        '¿Seguro que deseas eliminar este usuario?'
+                                    );"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                    >
+                                        <i class="bi bi-trash"></i>
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="text-center py-5"
+                        >
+                            No se encontraron usuarios.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,239 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Editar canción | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+
+    <h1>Editar canción</h1>
+
+    <p>
+        Modifica la información de la canción.
+    </p>
+
+</div>
+
+<div class="content-card form-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label
+                for="titulo"
+                class="form-label"
+            >
+                Título
+            </label>
+
+            <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                class="form-control"
+                maxlength="120"
+                value="{{ request.form.get(
+                    'titulo',
+                    cancion.titulo
+                ) }}"
+                required
+            >
+
+        </div>
+
+        {% set album_seleccionado = request.form.get(
+            'album_id',
+            cancion.album_id|string
+        ) %}
+
+        {% set genero_seleccionado = request.form.get(
+            'genero_id',
+            cancion.genero_id|string
+        ) %}
+
+        <div class="row">
+
+            <div class="col-12 col-md-6 mb-3">
+
+                <label
+                    for="album_id"
+                    class="form-label"
+                >
+                    Álbum
+                </label>
+
+                <select
+                    id="album_id"
+                    name="album_id"
+                    class="form-select"
+                    required
+                >
+
+                    {% for album in albumes %}
+
+                        <option
+                            value="{{ album.id }}"
+                            {% if album_seleccionado == album.id|string %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ album.titulo }}
+                            — {{ album.artista.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+
+                <label
+                    for="genero_id"
+                    class="form-label"
+                >
+                    Género
+                </label>
+
+                <select
+                    id="genero_id"
+                    name="genero_id"
+                    class="form-select"
+                    required
+                >
+
+                    {% for genero in generos %}
+
+                        <option
+                            value="{{ genero.id }}"
+                            {% if genero_seleccionado == genero.id|string %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ genero.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-12 col-md-4 mb-3">
+
+                <label
+                    for="duracion"
+                    class="form-label"
+                >
+                    Duración
+                </label>
+
+                <input
+                    type="text"
+                    id="duracion"
+                    name="duracion"
+                    class="form-control"
+                    placeholder="04:30"
+                    pattern="[0-9]{1,3}:[0-5][0-9]"
+                    value="{{ request.form.get(
+                        'duracion',
+                        duracion_actual
+                    ) }}"
+                >
+
+                <small class="text-muted">
+                    Formato MM:SS
+                </small>
+
+            </div>
+
+            <div class="col-12 col-md-4 mb-3">
+
+                <label
+                    for="reproducciones"
+                    class="form-label"
+                >
+                    Reproducciones
+                </label>
+
+                <input
+                    type="number"
+                    id="reproducciones"
+                    name="reproducciones"
+                    class="form-control"
+                    min="0"
+                    value="{{ request.form.get(
+                        'reproducciones',
+                        cancion.reproducciones
+                    ) }}"
+                >
+
+            </div>
+
+            <div class="col-12 col-md-4 mb-4">
+
+                <label class="form-label d-block">
+                    Favorita
+                </label>
+
+                <div class="form-check form-switch mt-2">
+
+                    <input
+                        type="checkbox"
+                        id="favorita"
+                        name="favorita"
+                        class="form-check-input"
+                        {% if request.method == 'POST' %}
+                            {% if request.form.get('favorita') %}
+                                checked
+                            {% endif %}
+                        {% elif cancion.favorita %}
+                            checked
+                        {% endif %}
+                    >
+
+                    <label
+                        for="favorita"
+                        class="form-check-label"
+                    >
+                        Marcar como favorita
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('canciones.index') }}"
+                class="btn btn-outline-secondary"
+            >
+                Cancelar
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-luuc"
+            >
+                <i class="bi bi-floppy"></i>
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

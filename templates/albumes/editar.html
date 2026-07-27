@@ -1,0 +1,159 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Editar álbum | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+
+    <h1>Editar álbum</h1>
+
+    <p>
+        Modifica la información del álbum.
+    </p>
+
+</div>
+
+<div class="content-card form-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label
+                for="titulo"
+                class="form-label"
+            >
+                Título
+            </label>
+
+            <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                class="form-control"
+                maxlength="100"
+                value="{{ request.form.get(
+                    'titulo',
+                    album.titulo
+                ) }}"
+                required
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label
+                for="artista_id"
+                class="form-label"
+            >
+                Artista
+            </label>
+
+            {% set artista_seleccionado = request.form.get(
+                'artista_id',
+                album.artista_id|string
+            ) %}
+
+            <select
+                id="artista_id"
+                name="artista_id"
+                class="form-select"
+                required
+            >
+
+                {% for artista in artistas %}
+
+                    <option
+                        value="{{ artista.id }}"
+                        {% if artista_seleccionado == artista.id|string %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ artista.nombre }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-12 col-md-4 mb-3">
+
+                <label
+                    for="anio"
+                    class="form-label"
+                >
+                    Año
+                </label>
+
+                <input
+                    type="number"
+                    id="anio"
+                    name="anio"
+                    class="form-control"
+                    min="1900"
+                    max="2100"
+                    value="{{ request.form.get(
+                        'anio',
+                        album.anio or ''
+                    ) }}"
+                >
+
+            </div>
+
+            <div class="col-12 col-md-8 mb-4">
+
+                <label
+                    for="portada"
+                    class="form-label"
+                >
+                    URL de portada
+                </label>
+
+                <input
+                    type="url"
+                    id="portada"
+                    name="portada"
+                    class="form-control"
+                    maxlength="255"
+                    value="{{ request.form.get(
+                        'portada',
+                        album.portada or ''
+                    ) }}"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('albumes.index') }}"
+                class="btn btn-outline-secondary"
+            >
+                Cancelar
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-luuc"
+            >
+                <i class="bi bi-floppy"></i>
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "layout.html" %}
+
+{% block titulo %}
+    Configuración | LUUCMusic
+{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+
+    <h1>Configuración</h1>
+
+    <p>
+        Administra los parámetros generales de LUUCMusic.
+    </p>
+
+</div>
+
+<div class="content-card form-card">
+
+    {% if configuracion %}
+
+        <form method="POST">
+
+            <div class="mb-4">
+
+                <label
+                    for="token_minutos"
+                    class="form-label"
+                >
+                    Duración del token
+                </label>
+
+                <div class="input-group">
+
+                    <input
+                        type="number"
+                        id="token_minutos"
+                        name="token_minutos"
+                        class="form-control"
+                        min="5"
+                        max="1440"
+                        value="{{ request.form.get(
+                            'token_minutos',
+                            configuracion.token_minutos
+                        ) }}"
+                        required
+                    >
+
+                    <span class="input-group-text">
+                        minutos
+                    </span>
+
+                </div>
+
+                <div class="form-text">
+
+                    El token se genera al iniciar sesión y
+                    expirará después del tiempo indicado.
+
+                </div>
+
+            </div>
+
+            <div class="alert alert-info">
+
+                <i class="bi bi-info-circle"></i>
+
+                El cambio se aplicará a los nuevos tokens.
+                Las sesiones que ya están abiertas conservarán
+                su fecha de expiración actual.
+
+            </div>
+
+            <div class="token-summary">
+
+                <div>
+
+                    <span>
+                        Duración actual
+                    </span>
+
+                    <strong>
+                        {{ configuracion.token_minutos }}
+                        minutos
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Equivalencia
+                    </span>
+
+                    <strong>
+
+                        {% if configuracion.token_minutos >= 60 %}
+
+                            {{ "%.1f"|format(
+                                configuracion.token_minutos / 60
+                            ) }}
+                            horas
+
+                        {% else %}
+
+                            {{ configuracion.token_minutos }}
+                            minutos
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="form-actions mt-4">
+
+                <a
+                    href="{{ url_for('dashboard.home') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Cancelar
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-luuc"
+                >
+                    <i class="bi bi-floppy"></i>
+                    Guardar configuración
+                </button>
+
+            </div>
+
+        </form>
+
+    {% else %}
+
+        <div class="alert alert-danger mb-0">
+
+            No fue posible cargar la configuración.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
