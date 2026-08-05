@@ -11,6 +11,7 @@ from extensions import db
 from middleware.auth import login_required
 from models.album import Album
 from models.artista import Artista
+from middleware.roles import role_required
 
 
 albumes_bp = Blueprint(
@@ -22,6 +23,7 @@ albumes_bp = Blueprint(
 
 @albumes_bp.route("/")
 @login_required
+@role_required("admin")
 def index():
     busqueda = request.args.get(
         "buscar",
@@ -58,6 +60,7 @@ def index():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def nuevo():
     artistas = Artista.query.order_by(
         Artista.nombre.asc()
@@ -187,6 +190,7 @@ def nuevo():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def editar(album_id):
     album = Album.query.get_or_404(
         album_id
@@ -323,6 +327,7 @@ def editar(album_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def eliminar(album_id):
     album = Album.query.get_or_404(
         album_id

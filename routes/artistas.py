@@ -12,6 +12,7 @@ from flask import (
 from extensions import db
 from middleware.auth import login_required
 from models.artista import Artista
+from middleware.roles import role_required
 
 
 artistas_bp = Blueprint(
@@ -23,6 +24,7 @@ artistas_bp = Blueprint(
 
 @artistas_bp.route("/")
 @login_required
+@role_required("admin")
 def index():
     busqueda = request.args.get(
         "buscar",
@@ -62,6 +64,7 @@ def index():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def nuevo():
     if request.method == "POST":
         nombre = request.form.get(
@@ -166,6 +169,7 @@ def nuevo():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def editar(artista_id):
     artista = Artista.query.get_or_404(
         artista_id
@@ -278,6 +282,7 @@ def editar(artista_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def eliminar(artista_id):
     artista = Artista.query.get_or_404(
         artista_id

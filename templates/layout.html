@@ -46,62 +46,83 @@
 
                 <nav class="sidebar-menu">
 
-                    <a
-                        href="{{ url_for('dashboard.home') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-speedometer2"></i>
-                        Dashboard
-                    </a>
+                    {% if session.get("rol") == "admin" %}
 
-                    <a href="{{ url_for('artistas.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-person-badge"></i>
-                        Artistas
-                    </a>
+                        <a
+                            href="{{ url_for('dashboard.home') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+                        </a>
 
-                    <a href="{{ url_for('albumes.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-disc"></i>
-                        Álbumes
-                    </a>
+                        <a
+                            href="{{ url_for('artistas.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-person-badge"></i>
+                            Artistas
+                        </a>
 
-                    <a href="{{ url_for('canciones.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-music-note-list"></i>
-                        Canciones
-                    </a>
+                        <a
+                            href="{{ url_for('albumes.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-disc"></i>
+                            Álbumes
+                        </a>
 
-                    <a href="{{ url_for('generos.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-tags"></i>
-                        Géneros
-                    </a>
+                        <a
+                            href="{{ url_for('canciones.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-music-note-list"></i>
+                            Canciones
+                        </a>
 
-                   <a href="{{ url_for('playlists.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-collection-play"></i>
-                        Playlists
-                    </a>
+                        <a
+                            href="{{ url_for('generos.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-tags"></i>
+                            Géneros
+                        </a>
 
-                    <a href="{{ url_for('usuarios.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-people"></i>
-                        Usuarios
-                    </a>
+                        <a
+                            href="{{ url_for('playlists.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-collection-play"></i>
+                            Playlists
+                        </a>
 
-                    <a href="{{ url_for('configuracion.index') }}"
-                        class="menu-link"
-                    >
-                        <i class="bi bi-gear"></i>
-                        Configuración
-                    </a>
+                        <a
+                            href="{{ url_for('usuarios.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-people"></i>
+                            Usuarios
+                        </a>
+
+                        <a
+                            href="{{ url_for('configuracion.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-gear"></i>
+                            Configuración
+                        </a>
+
+                    {% elif session.get("rol") == "usuario" %}
+
+                        <a
+                            href="{{ url_for('catalogo.index') }}"
+                            class="menu-link"
+                        >
+                            <i class="bi bi-grid"></i>
+                            Catálogo musical
+                        </a>
+
+                    {% endif %}
 
                 </nav>
 
@@ -124,8 +145,18 @@
                 <header class="topbar">
 
                     <div>
-                        <h5 class="mb-0">
-                            Panel administrativo
+                       <h5 class="mb-0">
+
+                            {% if session.get("rol") == "admin" %}
+
+                                Panel administrativo
+
+                            {% else %}
+
+                                Catálogo LUUCMusic
+
+                            {% endif %}
+
                         </h5>
                     </div>
 
@@ -142,6 +173,8 @@
 
                             <small>
                                 {{ session.get("usuario", "") }}
+                                ·
+                                {{ session.get("rol", "") | capitalize }}
                             </small>
                         </div>
 

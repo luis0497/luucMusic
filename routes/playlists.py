@@ -13,6 +13,7 @@ from middleware.auth import login_required
 from models.cancion import Cancion
 from models.playlist import Playlist
 from models.usuario import Usuario
+from middleware.roles import role_required
 
 
 playlists_bp = Blueprint(
@@ -24,6 +25,7 @@ playlists_bp = Blueprint(
 
 @playlists_bp.route("/")
 @login_required
+@role_required("admin")
 def index():
     busqueda = request.args.get(
         "buscar",
@@ -63,6 +65,7 @@ def index():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def nuevo():
     if request.method == "POST":
         nombre = request.form.get(
@@ -167,6 +170,7 @@ def nuevo():
     "/<int:playlist_id>",
 )
 @login_required
+@role_required("admin")
 def detalle(playlist_id):
     playlist = Playlist.query.get_or_404(
         playlist_id
@@ -196,6 +200,7 @@ def detalle(playlist_id):
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def editar(playlist_id):
     playlist = Playlist.query.get_or_404(
         playlist_id
@@ -285,6 +290,7 @@ def editar(playlist_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def agregar_cancion(playlist_id):
     playlist = Playlist.query.get_or_404(
         playlist_id
@@ -376,6 +382,7 @@ def agregar_cancion(playlist_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def quitar_cancion(
     playlist_id,
     cancion_id,
@@ -434,6 +441,7 @@ def quitar_cancion(
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def eliminar(playlist_id):
     playlist = Playlist.query.get_or_404(
         playlist_id

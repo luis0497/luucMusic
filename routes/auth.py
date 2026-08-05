@@ -61,13 +61,21 @@ def login():
             session["usuario"] = usuario.usuario
             session["nombre"] = usuario.nombre
             session["token"] = usuario.token
+            session["rol"] = usuario.rol
 
             flash(
                 f"Bienvenido, {usuario.nombre}.",
                 "success",
             )
 
-            return redirect(url_for("dashboard.home"))
+            if usuario.rol == "admin":
+                return redirect(
+                    url_for("dashboard.home")
+                )
+
+            return redirect(
+                url_for("catalogo.index")
+            )
 
         flash(
             "Usuario o contraseña incorrectos.",

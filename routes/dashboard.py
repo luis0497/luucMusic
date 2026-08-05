@@ -7,7 +7,7 @@ from models.album import Album
 from models.cancion import Cancion
 from models.genero import Genero
 from models.playlist import Playlist
-
+from middleware.roles import role_required
 
 dashboard_bp = Blueprint(
     "dashboard",
@@ -17,6 +17,7 @@ dashboard_bp = Blueprint(
 
 @dashboard_bp.route("/dashboard")
 @login_required
+@role_required("admin")
 def home():
     estadisticas = {
         "usuarios": Usuario.query.count(),

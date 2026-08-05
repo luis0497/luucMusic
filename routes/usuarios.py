@@ -12,6 +12,7 @@ from extensions import db
 from middleware.auth import login_required
 from models.usuario import Usuario
 from utils.security import hash_password
+from middleware.roles import role_required
 
 
 usuarios_bp = Blueprint(
@@ -23,6 +24,7 @@ usuarios_bp = Blueprint(
 
 @usuarios_bp.route("/")
 @login_required
+@role_required("admin")
 def index():
     busqueda = request.args.get(
         "buscar",
@@ -62,6 +64,7 @@ def index():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def nuevo():
     if request.method == "POST":
         nombre = request.form.get(
@@ -78,6 +81,13 @@ def nuevo():
             "correo",
             "",
         ).strip().lower()
+        rol = request.form.get(
+            "rol",
+            "usuario",
+        ).strip()
+
+        if rol not in ["admin", "usuario"]:
+            rol = "usuario"
 
         password = request.form.get(
             "password",
@@ -93,6 +103,13 @@ def nuevo():
             request.form.get("activo")
             == "on"
         )
+        rol = request.form.get(
+            "rol",
+            "usuario",
+        ).strip()
+
+        if rol not in ["admin", "usuario"]:
+            rol = "usuario"
 
         if not nombre or not nombre_usuario or not correo:
             flash(
@@ -150,6 +167,7 @@ def nuevo():
             correo=correo,
             password=hash_password(password),
             activo=activo,
+            rol=rol,
         )
 
         try:
@@ -183,6 +201,7 @@ def nuevo():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def editar(usuario_id):
     usuario = Usuario.query.get_or_404(
         usuario_id
@@ -337,6 +356,7 @@ def editar(usuario_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def cambiar_estado(usuario_id):
     usuario = Usuario.query.get_or_404(
         usuario_id
@@ -394,6 +414,7 @@ def cambiar_estado(usuario_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def eliminar(usuario_id):
     usuario = Usuario.query.get_or_404(
         usuario_id

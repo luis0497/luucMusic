@@ -14,6 +14,7 @@ from middleware.auth import login_required
 from models.album import Album
 from models.cancion import Cancion
 from models.genero import Genero
+from middleware.roles import role_required
 
 
 canciones_bp = Blueprint(
@@ -72,6 +73,7 @@ def duracion_para_formulario(duracion):
 
 @canciones_bp.route("/")
 @login_required
+@role_required("admin")
 def index():
     busqueda = request.args.get(
         "buscar",
@@ -115,6 +117,7 @@ def index():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def nuevo():
     albumes = Album.query.order_by(
         Album.titulo.asc()
@@ -301,6 +304,7 @@ def nuevo():
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def editar(cancion_id):
     cancion = Cancion.query.get_or_404(
         cancion_id
@@ -517,6 +521,7 @@ def editar(cancion_id):
     methods=["POST"],
 )
 @login_required
+@role_required("admin")
 def eliminar(cancion_id):
     cancion = Cancion.query.get_or_404(
         cancion_id

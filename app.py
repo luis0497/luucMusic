@@ -24,6 +24,7 @@ def create_app():
     from routes.playlists import playlists_bp
     from routes.usuarios import usuarios_bp
     from routes.configuracion import configuracion_bp
+    from routes.catalogo import catalogo_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
@@ -34,6 +35,7 @@ def create_app():
     app.register_blueprint(playlists_bp)
     app.register_blueprint(usuarios_bp)
     app.register_blueprint(configuracion_bp)
+    app.register_blueprint(catalogo_bp)
 
     @app.errorhandler(404)
     def pagina_no_encontrada(error):

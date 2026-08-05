@@ -10,6 +10,7 @@ from flask import (
 from extensions import db
 from middleware.auth import login_required
 from models.configuracion import Configuracion
+from middleware.roles import role_required
 
 
 configuracion_bp = Blueprint(
@@ -24,6 +25,7 @@ configuracion_bp = Blueprint(
     methods=["GET", "POST"],
 )
 @login_required
+@role_required("admin")
 def index():
     configuracion = Configuracion.query.first()
 

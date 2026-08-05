@@ -86,6 +86,44 @@
             </div>
 
         </div>
+        
+        <div class="mb-3">
+
+            <label
+                for="rol"
+                class="form-label"
+            >
+                Tipo de usuario
+            </label>
+
+            <select
+                id="rol"
+                name="rol"
+                class="form-select"
+                required
+            >
+
+                <option
+                    value="usuario"
+                    {% if request.form.get('rol', 'usuario') == 'usuario' %}
+                        selected
+                    {% endif %}
+                >
+                    Usuario
+                </option>
+
+                <option
+                    value="admin"
+                    {% if request.form.get('rol') == 'admin' %}
+                        selected
+                    {% endif %}
+                >
+                    Administrador
+                </option>
+
+            </select>
+
+        </div>
 
         <div class="row">
 
