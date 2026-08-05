@@ -28,6 +28,12 @@ class Usuario(db.Model):
         nullable=False,
     )
 
+    rol = db.Column(
+        db.String(20),
+        nullable=False,
+        default="usuario",
+    )
+
     password = db.Column(
         db.String(255),
         nullable=False,
