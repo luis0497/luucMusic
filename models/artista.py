@@ -29,11 +29,13 @@ class Artista(db.Model):
         nullable=True,
     )
 
+    imagen = db.Column(
+        db.String(255),
+        nullable=True,
+    )
+
     albumes = db.relationship(
         "Album",
         backref="artista",
         lazy=True,
     )
-
-    def __repr__(self):
-        return f"<Artista {self.nombre}>"

@@ -16,8 +16,8 @@
 
 <div class="content-card form-card">
 
-    <form method="POST">
-
+    <form method="POST" enctype="multipart/form-data">
+        
         <div class="mb-3">
 
             <label
@@ -105,6 +105,29 @@
                     ''
                 ) }}"
             >
+
+        </div>
+        
+        <div class="mb-3">
+
+            <label
+                for="imagen"
+                class="form-label"
+            >
+                Imagen del artista
+            </label>
+
+            <input
+                type="file"
+                id="imagen"
+                name="imagen"
+                class="form-control"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
+
+            <div class="form-text">
+                Formatos permitidos: JPG, JPEG, PNG y WEBP.
+            </div>
 
         </div>
 

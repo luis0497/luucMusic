@@ -2,6 +2,7 @@ from datetime import datetime
 
 from flask import (
     Blueprint,
+    current_app,
     flash,
     redirect,
     render_template,
@@ -11,8 +12,12 @@ from flask import (
 
 from extensions import db
 from middleware.auth import login_required
-from models.artista import Artista
 from middleware.roles import role_required
+from models.artista import Artista
+from utils.uploads import (
+    IMAGENES_PERMITIDAS,
+    guardar_archivo,
+)
 
 
 artistas_bp = Blueprint(
@@ -21,6 +26,10 @@ artistas_bp = Blueprint(
     url_prefix="/artistas",
 )
 
+
+# ==========================================
+# LISTADO DE ARTISTAS
+# ==========================================
 
 @artistas_bp.route("/")
 @login_required
@@ -59,6 +68,10 @@ def index():
     )
 
 
+# ==========================================
+# NUEVO ARTISTA
+# ==========================================
+
 @artistas_bp.route(
     "/nuevo",
     methods=["GET", "POST"],
@@ -87,6 +100,10 @@ def nuevo():
             "",
         ).strip()
 
+        # --------------------------
+        # VALIDAR NOMBRE
+        # --------------------------
+
         if not nombre:
             flash(
                 "El nombre del artista es obligatorio.",
@@ -96,6 +113,10 @@ def nuevo():
             return render_template(
                 "artistas/nuevo.html"
             )
+
+        # --------------------------
+        # VALIDAR DUPLICADOS
+        # --------------------------
 
         artista_existente = Artista.query.filter(
             db.func.lower(Artista.nombre)
@@ -111,6 +132,10 @@ def nuevo():
             return render_template(
                 "artistas/nuevo.html"
             )
+
+        # --------------------------
+        # VALIDAR FECHA
+        # --------------------------
 
         fecha_nacimiento = None
 
@@ -131,15 +156,53 @@ def nuevo():
                     "artistas/nuevo.html"
                 )
 
+        # --------------------------
+        # PROCESAR IMAGEN
+        # --------------------------
+
+        imagen = request.files.get(
+            "imagen"
+        )
+
+        nombre_imagen = None
+
+        if imagen and imagen.filename:
+            try:
+                nombre_imagen = guardar_archivo(
+                    imagen,
+                    current_app.config[
+                        "UPLOAD_FOLDER_ARTISTAS"
+                    ],
+                    IMAGENES_PERMITIDAS,
+                )
+
+            except ValueError as error:
+                flash(
+                    str(error),
+                    "warning",
+                )
+
+                return render_template(
+                    "artistas/nuevo.html"
+                )
+
+        # --------------------------
+        # CREAR ARTISTA
+        # --------------------------
+
         artista = Artista(
             nombre=nombre,
             pais=pais or None,
             genero_principal=genero_principal or None,
             fecha_nacimiento=fecha_nacimiento,
+            imagen=nombre_imagen,
         )
 
         try:
-            db.session.add(artista)
+            db.session.add(
+                artista
+            )
+
             db.session.commit()
 
             flash(
@@ -148,7 +211,9 @@ def nuevo():
             )
 
             return redirect(
-                url_for("artistas.index")
+                url_for(
+                    "artistas.index"
+                )
             )
 
         except Exception:
@@ -163,6 +228,10 @@ def nuevo():
         "artistas/nuevo.html"
     )
 
+
+# ==========================================
+# EDITAR ARTISTA
+# ==========================================
 
 @artistas_bp.route(
     "/editar/<int:artista_id>",
@@ -196,6 +265,10 @@ def editar(artista_id):
             "",
         ).strip()
 
+        # --------------------------
+        # VALIDAR NOMBRE
+        # --------------------------
+
         if not nombre:
             flash(
                 "El nombre del artista es obligatorio.",
@@ -206,6 +279,10 @@ def editar(artista_id):
                 "artistas/editar.html",
                 artista=artista,
             )
+
+        # --------------------------
+        # VALIDAR DUPLICADOS
+        # --------------------------
 
         artista_existente = Artista.query.filter(
             db.func.lower(Artista.nombre)
@@ -223,6 +300,10 @@ def editar(artista_id):
                 "artistas/editar.html",
                 artista=artista,
             )
+
+        # --------------------------
+        # VALIDAR FECHA
+        # --------------------------
 
         fecha_nacimiento = None
 
@@ -244,12 +325,56 @@ def editar(artista_id):
                     artista=artista,
                 )
 
+        # --------------------------
+        # PROCESAR NUEVA IMAGEN
+        # --------------------------
+
+        imagen = request.files.get(
+            "imagen"
+        )
+
+        if imagen and imagen.filename:
+            try:
+                nombre_imagen = guardar_archivo(
+                    imagen,
+                    current_app.config[
+                        "UPLOAD_FOLDER_ARTISTAS"
+                    ],
+                    IMAGENES_PERMITIDAS,
+                )
+
+                artista.imagen = (
+                    nombre_imagen
+                )
+
+            except ValueError as error:
+                flash(
+                    str(error),
+                    "warning",
+                )
+
+                return render_template(
+                    "artistas/editar.html",
+                    artista=artista,
+                )
+
+        # --------------------------
+        # ACTUALIZAR ARTISTA
+        # --------------------------
+
         artista.nombre = nombre
-        artista.pais = pais or None
+
+        artista.pais = (
+            pais or None
+        )
+
         artista.genero_principal = (
             genero_principal or None
         )
-        artista.fecha_nacimiento = fecha_nacimiento
+
+        artista.fecha_nacimiento = (
+            fecha_nacimiento
+        )
 
         try:
             db.session.commit()
@@ -260,7 +385,9 @@ def editar(artista_id):
             )
 
             return redirect(
-                url_for("artistas.index")
+                url_for(
+                    "artistas.index"
+                )
             )
 
         except Exception:
@@ -276,6 +403,10 @@ def editar(artista_id):
         artista=artista,
     )
 
+
+# ==========================================
+# ELIMINAR ARTISTA
+# ==========================================
 
 @artistas_bp.route(
     "/eliminar/<int:artista_id>",
@@ -296,11 +427,16 @@ def eliminar(artista_id):
         )
 
         return redirect(
-            url_for("artistas.index")
+            url_for(
+                "artistas.index"
+            )
         )
 
     try:
-        db.session.delete(artista)
+        db.session.delete(
+            artista
+        )
+
         db.session.commit()
 
         flash(
@@ -317,5 +453,7 @@ def eliminar(artista_id):
         )
 
     return redirect(
-        url_for("artistas.index")
+        url_for(
+            "artistas.index"
+        )
     )

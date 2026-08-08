@@ -41,5 +41,15 @@ class Cancion(db.Model):
         default=False,
     )
 
+    imagen = db.Column(
+        db.String(255),
+        nullable=True,
+    )
+
+    audio = db.Column(
+        db.String(255),
+        nullable=True,
+    )
+
     def __repr__(self):
         return f"<Cancion {self.titulo}>"
